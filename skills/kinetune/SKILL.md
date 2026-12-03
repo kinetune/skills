@@ -1,6 +1,6 @@
 ---
 name: kinetune
-description: Make songs with AI music models, and lyric videos (9:16, 16:9, 1:1), Spotify Canvas loops, AI music videos and cover art from a user's songs with Kinetune, through its MCP tools or the `kinetune` CLI. Use when the user wants to create a song (from their lyrics, lyrics written for them, or an instrumental), set up an artist's voice, a lyric video, a Spotify Canvas, a music video, a visualizer or promo video for a song, cover art for a song, wants to set up an artist's character or kit (outfits, places, props), wants to upload or import a song to Kinetune, fix its lyrics or their timing, or correct what it says a song is about, browse footage clips, set up an artist page, check their credits, or mentions Kinetune.
+description: Make songs with AI music models, and lyric videos (9:16, 16:9, 1:1), Spotify Canvas loops, AI music videos, motion videos and cover art from a user's songs with Kinetune, through its MCP tools or the `kinetune` CLI. Use when the user wants to create a song (from their lyrics, lyrics written for them, or an instrumental), set up an artist's voice, a lyric video, a Spotify Canvas, a music video, a motion video, a visualizer or promo video for a song, cover art for a song, wants to set up an artist's character or kit (outfits, places, props), wants to upload or import a song to Kinetune, fix its lyrics or their timing, or correct what it says a song is about, browse footage clips, set up an artist page, check their credits, or mentions Kinetune.
 ---
 
 # Kinetune
@@ -10,6 +10,7 @@ Kinetune turns a song into release-ready video:
 - **Lyric videos**: word-synced lyrics in one of 63 lyric styles, over short clips cut on the beat (Kinetune's Stock footage or the user's own) or a visualizer that moves with the music, in 9:16 (vertical), 16:9 (wide) and 1:1 (square). No AI designs them.
 - **Spotify Canvas**: a 3–8 second vertical loop from clips (Stock or the user's own), the cover or a visualizer, or a picture generated for the song, uploaded by the artist in Spotify for Artists. See [Choosing a Canvas](#choosing-a-canvas).
 - **AI music videos**: the song's artist performs it, lip-synced, kept from their character, from 15 seconds to 10 minutes. See [Music videos](#music-videos).
+- **Motion videos**: a music video animated in code from the song (light, camera, pictures and words on its beats; nobody filmed, no AI video model), from 8 seconds to 10 minutes, in 16:9, 9:16 and 1:1. See [Motion videos](#motion-videos).
 - **Songs**: Kinetune makes new songs for an artist with AI music models (Mureka, Lyria, Eleven Music…), from the user's lyrics, lyrics written for them, or none (an instrumental); each take is a new song of the artist, analysed like an upload and ready for every video. See [Create a song](#create-a-song).
 - **Cover art**: Kinetune's cover art director makes 1 to 4 covers for a song (3000×3000), each a different idea, with the title and artist name lettered in if the user wants. See [Cover art](#cover-art).
 
@@ -19,7 +20,7 @@ Every lyric video is built from its song: Kinetune picks a lyric style and a cli
 
 Creating a video spends the user's credits. Always:
 
-1. Quote the exact request (`quote_lyric_video` / `quote_canvas` / `quote_music_video`, or `kinetune quote …`).
+1. Quote the exact request (`quote_lyric_video` / `quote_canvas` / `quote_music_video` / `quote_motion_video`, or `kinetune quote …`).
 2. Tell the user the credits, what they get, and their balance.
 3. Create only after they say yes, with the **same** input plus the `quote_id`. A quote is valid for 30 minutes.
 
@@ -194,7 +195,7 @@ Optional, set up once, so every song made for the artist can be sung in their vo
 
 The song's artist performs it, lip-synced, kept from their **character** (a sheet in the kit, drawn once from a few photos), in shots cut between the song's lines and edited like an official video. A music video is one file in one format (`aspect_ratio`), of the whole song or a `trim` of 15 seconds to 10 minutes (best a part from `get_song_analysis` with `min_seconds` 15), priced by its length.
 
-**The model**: Kinetune has five music video models: `one-take` (MiniMax H3 Max, the default, `768p` by default, up to `1080p`), `seedance-2-0` (Seedance 2.0, up to `4k`), `seedance-2-0-fast` (Seedance 2.0 Fast, up to `720p`), `seedance-2-0-mini` (Seedance 2.0 Mini, up to `720p`) and `seedance-2-5` (Seedance 2.5, up to `1080p`); the Seedance models are `720p` by default. `get_options` lists the ones offered to this user (some are offered to staff first), each with its kinds, visual styles, formats, qualities, lengths and kit limits, and its `guide`: `best_for` (one line), `strengths`, `weaknesses`, the kinds it `suits`, `max_quality`, public `benchmarks` (board, score, source, date) and `page_url` (kinetune.com/ai-music-video-models compares them). In short: MiniMax H3 Max for close-up singing and performance, for less; Seedance for movement (dance, action, live, band, cinematic, one take, places). `quality` is one of the model's qualities; a sharper one is the same video for more credits. A model with `face_check` true shows a real person only once they have passed a face check.
+**The model**: Kinetune has six music video models: `one-take` (MiniMax H3 Max, the default, `768p` by default, up to `1080p`), `seedance-2-0` (Seedance 2.0, up to `4k`), `seedance-2-0-fast` (Seedance 2.0 Fast, up to `720p`), `seedance-2-0-mini` (Seedance 2.0 Mini, up to `720p`) and `seedance-2-5` (Seedance 2.5, up to `1080p`); the Seedance models are `720p` by default; and `magi-2` (MAGI-2, `1080p` only, always made with no lip-sync: for videos where nobody sings on camera). `get_options` lists the ones offered to this user (some are offered to staff first), each with its kinds, visual styles, formats, qualities, lengths and kit limits, and its `guide`: `best_for` (one line), `strengths`, `weaknesses`, the kinds it `suits`, `max_quality`, public `benchmarks` (board, score, source, date) and `page_url` (kinetune.com/ai-music-video-models compares them). In short: MiniMax H3 Max for close-up singing and performance, for less; Seedance for movement (dance, action, live, band, cinematic, one take, places). `quality` is one of the model's qualities; a sharper one is the same video for more credits. A model with `face_check` true shows a real person only once they have passed a face check.
 
 **Choosing the model**: when the user hasn't named one, don't silently use the default. Recommend the kind's `recommended_model` (`get_options` → `music_video.categories[]`), say why in one line from its `guide.best_for`, and show the price difference: quote the same brief with the recommended model and with the other offered models (`quote_music_video` is free) and give each one's credits. Then let them choose any offered model. A plan keeps the model it was planned with: quoting it with `plan_id` alone uses that model and its default quality.
 
@@ -244,6 +245,19 @@ A piece mentioned in `direction` ("Nina in the @blue-set on the @rooftop") is us
 ### Backing vocals
 
 Words in (parentheses) in the song's lyrics are the backing vocals': they are sung off camera, and the artist doesn't lip-sync them. To mark them, set the song's lyrics with the parentheses (see [The song's own lyrics](#the-songs-own-lyrics)).
+
+## Motion videos
+
+Animated in code from the song, so it stays sharp and lands on the beat. The artist can be drawn into its pictures from their character sheet; nobody sings on camera. Each paid step says its price first: tell the user, and send it as `credits` only after their go. A step is charged what its AI calls really cost, at most that price.
+
+1. `list_motion_video_drafts`: the song's ideas and drafts, the price of an idea (`price`), and `story_people` (who the song is about) to suggest as `cast`. Pick up a draft instead of paying again.
+2. `write_motion_video_ideas`: one idea by default, up to three. Ask who is in it first: `artist_on_screen`, and `cast` (up to 3 people, each described or a saved character).
+3. `write_motion_video_board`: the Storyboard of the idea they pick (`board_credits`), nothing drawn yet. Show its shots. `set_motion_video_shot_picture` swaps a shot's picture, free.
+4. `draw_motion_video` (`draw_credits`): draws its pictures and makes the draft. `write_motion_video_score` does steps 3 and 4 in one go.
+5. The draft plays before they pay for the video: `get_motion_video_preview`. `revise_motion_video_shot` changes one shot from a note in their words (`revise_credits`, on a new draft: follow the answer's id); `edit_motion_video` sets something exact, free.
+6. `quote_motion_video` with the `plan_id` (and up to three `aspect_ratios`), tell the credits, then `create_motion_video` after their yes.
+
+To have it made in one go, quote and create with a `brief` instead of `plan_id`: idea, Storyboard, pictures and video with no stop. It is priced at the most it can cost, and what isn't used is given back.
 
 ## Artists, songs and drafts
 
