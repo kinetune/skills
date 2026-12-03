@@ -27,13 +27,14 @@ A skill, an MCP server and plugins that teach agents to make everything a releas
 </p>
 
 > [!TIP]
-> **New:** a song with no vocals makes a **Visualizer** (its cover and motion, no lyrics). Lyric videos take **Colours** apart from their lyric style (`look.colours`: `"style"`, `"cover"` or a set id from `get_options` `colours`). A video can leave out its clips or its song (`display.clips` / `display.song` false). And when the analysis missed a song's vocals, `transcribe_song` with `vocals: true` finds the words.
+> **New:** **Motion videos**, a music video animated in code from the song: an idea, its Storyboard, a draft to watch, then the video, each step priced first. And **MAGI-2** for AI music videos where nobody sings on camera.
 
 ## What you can make
 
 | | What you get |
 |---|---|
-| 🎬 | **AI music videos**: the artist performs the song, lip-synced, from 15 seconds to 10 minutes (MiniMax H3 Max, Seedance) |
+| 🎬 | **AI music videos**: the artist performs the song, lip-synced, from 15 seconds to 10 minutes (MiniMax H3 Max, Seedance), or with no one singing on camera (MAGI-2) |
+| ✨ | **Motion videos**: animated in code from the song, on its beats, with a draft to watch before you pay for the video |
 | 🎤 | **Lyric videos**: every word on the beat, in 63 lyric styles, over clips cut to the music or a visualizer, in 9:16, 16:9 and 1:1 |
 | 🔁 | **Spotify Canvas** loops |
 | 🖼️ | **Cover art** made from what the song is about |
