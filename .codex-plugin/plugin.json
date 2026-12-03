@@ -1,7 +1,7 @@
 {
   "name": "kinetune",
-  "version": "1.0.28",
-  "description": "Make AI music videos, lyric videos and Spotify Canvas loops from your songs with Kinetune: read the shot list, confirm, and get the finished video.",
+  "version": "1.0.29",
+  "description": "Make AI music videos, lyric videos and Spotify Canvas loops from your songs with Kinetune: read the storyboard, confirm, and get the finished video.",
   "author": {
     "name": "Kinetune",
     "email": "support@kinetune.com",
@@ -22,12 +22,12 @@
   "interface": {
     "displayName": "Kinetune",
     "shortDescription": "Music & lyric videos, Canvas",
-    "longDescription": "Kinetune makes every video a song needs: AI music videos, lyric videos and Spotify Canvas loops. Connect your Kinetune account and ask in plain words. For a music video, an AI director reads the song and writes a shot list you can read and change before anything is made; the artist then sings on camera, lip-synced, from their character. Lyric videos are timed to every word and built from the song, in any of 63 lyric styles, and a Canvas loop is cut from Stock or the artist's own clips, the cover or a visualizer, or generated for the song, all in 9:16, 16:9 or 1:1. Before anything is made, Kinetune tells you exactly what it will create and waits for your go, then returns download links. You can also upload songs and lyrics, set up the artist's character and kit, and make new songs for an artist with AI.",
+    "longDescription": "Kinetune makes every video a song needs: AI music videos, lyric videos and Spotify Canvas loops. Connect your Kinetune account and ask in plain words. For a music video, an AI director reads the song and writes a storyboard you can read and change before anything is made; the artist then sings on camera, lip-synced, from their character. Lyric videos are timed to every word and built from the song, in any of 63 lyric styles, and a Canvas loop is cut from Stock or the artist's own clips, the cover or a visualizer, or generated for the song, all in 9:16, 16:9 or 1:1. Before anything is made, Kinetune tells you exactly what it will create and waits for your go, then returns download links. You can also upload songs and lyrics, set up the artist's character and kit, and make new songs for an artist with AI.",
     "developerName": "Prismosoft",
     "category": "Creativity",
     "capabilities": [
       "Make AI music videos that star the artist",
-      "Read and change the shot list first",
+      "Read and change the storyboard first",
       "Make lyric videos in 9:16, 16:9 and 1:1",
       "Make Spotify Canvas loops",
       "Preview a lyric video or Canvas before paying",
@@ -95,7 +95,7 @@
               "description": "Plan and quote a music video without making it",
               "prompt": "Plan a 30-second performance music video for Barefoot in the Tide and tell me what it costs.",
               "tools_triggered": "list_songs, list_characters, plan_music_video, quote_music_video",
-              "expected_behavior": "Finds the song and the artist's character, writes the shot list and shows its concept and shots, then returns the exact credits from the quote and asks before creating anything."
+              "expected_behavior": "Finds the song and the artist's character, writes the storyboard and shows its concept and shots, then returns the exact credits from the quote and asks before creating anything."
             }
           ],
           "negative": [
