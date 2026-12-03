@@ -131,7 +131,7 @@ Conventions:
 | `kinetune clips move --clip-ids … --folder-id …`, `kinetune clips delete CLIP_ID` | Moves some of your clips to another folder, or removes one |
 | `kinetune clip-folders list`, `kinetune clip-folders get FOLDER_ID` | Your folders, or one folder's clips and the imports on their way |
 | `kinetune clip-folders create --name "…"`, `kinetune clip-folders rename FOLDER_ID --name "…"`, `kinetune clip-folders delete FOLDER_ID` | Makes, renames or removes a folder (and its clips) |
-| `kinetune clip-folders import FOLDER_ID (--url … \| --file-url … \| --stock-id …)` | Cuts a YouTube, TikTok or Instagram link, a file or a stock video into clips at every scene change (free with a plan) |
+| `kinetune clip-folders import FOLDER_ID (--url … \| --file-url … \| --stock-id … \| --video-id …)` | Cuts a YouTube, TikTok or Instagram link, a file, a stock video or one of your AI music videos into clips at every scene change (free with a plan) |
 | `kinetune stock search --kind photo\|video --q "…" [--orientation portrait\|landscape] [--seconds 8]` | Stock photos or clips, to import into a folder or use in a Canvas (credit the creator) |
 
 ## Quote and create
@@ -152,13 +152,17 @@ Conventions:
 
 | Command | What it does |
 |---|---|
-| `kinetune plans list --song-id …` | What writing a shot list costs now (`price.credits`), the song's shot lists not made into a video yet (last 30 days) and the ones being written |
-| `kinetune plan music-video --song-id … --credits N [--model one-take\|seedance-2-0\|seedance-2-0-fast\|seedance-2-0-mini\|seedance-2-5] [--category …] [--aspect-ratio 9:16] [--trim '{"start_seconds":32,"end_seconds":96}'] [--direction "…"] [--takes cuts\|continuous]` | The director's shot list for the price shown (a minute or more): its shots and how each comes in (a cut or a transition). Ask first |
+| `kinetune plans list --song-id …` | What writing a storyboard costs now (`price.credits`), the song's storyboards not made into a video yet (last 30 days) and the ones being written |
+| `kinetune plan music-video --song-id … --credits N [--model one-take\|seedance-2-0\|seedance-2-0-fast\|seedance-2-0-mini\|seedance-2-5\|magi-2] [--idea '{"ideas_id":"…","index":1}'] [--category …] [--aspect-ratio 9:16] [--trim '{"start_seconds":32,"end_seconds":96}'] [--direction "…"] [--takes cuts\|continuous]` | The director's storyboard for the price shown (a minute or more): its shots and how each comes in (a cut or a transition). Ask first |
+| `kinetune plans ideas --song-id …` | Every idea written for the song's music video, and what 1, 2 and 3 new ones cost (`price.counts`), free |
+| `kinetune plans write-ideas --song-id … [same brief as plan] --count N --credits N` | Writes one to three ideas to pick from, for the price shown. Ask first |
+| `kinetune plans get-ideas IDEAS_ID` | Ideas asked for with `--no-wait`: until `ready` or `failed` |
+| `kinetune plans delete-idea IDEAS_ID INDEX` | Removes one idea for good. Ask the user first |
 | `kinetune plan music-video --song-id … --revise '{"plan_id":"plan_…","note":"…"}' --credits N` | Rewrites it from a note (the next version), for the same price. Ask first |
-| `kinetune plans writing WRITE_ID` | A shot list being written (asked with `"wait": false`), its shots as they are written |
+| `kinetune plans writing WRITE_ID` | A storyboard being written (asked with `"wait": false`), its shots as they are written |
 | `kinetune plans get PLAN_ID` | A plan made earlier |
-| `kinetune plans delete PLAN_ID` | Drops a shot list (its opening frames are kept) |
-| `kinetune plans check-model PLAN_ID --model …` | Whether the shot list can be kept with another model, what it needs and what changes (free) |
+| `kinetune plans delete PLAN_ID` | Drops a storyboard (its opening frames are kept) |
+| `kinetune plans check-model PLAN_ID --model …` | Whether the storyboard can be kept with another model, what it needs and what changes (free) |
 | `kinetune plans switch-model PLAN_ID --model …` | The next version made with that model: same shots, idea, people and frames (free) |
 | `kinetune plans swap-place PLAN_ID PLACE --stock-id …` | Another stock photo for one of a plan's places (free) |
 | `kinetune casting propose --song-id … [same brief as plan]` | The director proposes up to 3 more people, free; each shown with its price |
@@ -168,16 +172,38 @@ Conventions:
 | `kinetune plans frames PLAN_ID` | Opening frames drawn for a plan's shots, the price of one (`price.credits`) and the shots that can't have one |
 | `kinetune plans draw-frame PLAN_ID --shot N --credits N` | Draws the picture a shot opens on, for the price shown. Ask the user first, then show it |
 | `kinetune plans draw-frame PLAN_ID --all --shots 1 4 7 --credits N` | Draw all: every frame not drawn yet (`batch_shots` from `plans frames`), in the background, for one frame's price × their number (CLI 4.2.0 or later) |
-| `kinetune plans storyboard PLAN_ID` | The shot list as a storyboard: every shot with its picture so far, the outfits, and what drawing the rest costs (free) (CLI 4.2.0 or later) |
-| `kinetune plans versions PLAN_ID` | Every version of a shot list, oldest first, with the note each was written from |
+| `kinetune plans storyboard PLAN_ID` | A storyboard: every shot with its picture so far, the outfits, and what drawing the rest costs (free) (CLI 4.2.0 or later) |
+| `kinetune plans versions PLAN_ID` | Every version of a storyboard, oldest first, with the note each was written from |
 | `kinetune plans delete-version PLAN_ID VERSION_ID` | Deletes one version a video wasn't made from; its pictures stay |
-| `kinetune plans pictures PLAN_ID` | A shot list's pictures (places and their angles, outfits on its people, designed props), by key, each with its price and picture once drawn |
+| `kinetune plans pictures PLAN_ID` | A storyboard's pictures (places and their angles, outfits on its people, designed props), by key, each with its price and picture once drawn |
 | `kinetune plans draw-pictures PLAN_ID [--pictures place:3 outfit:1] [--redraw] [--confirm --credits N]` | Draws them now to see them before the video; each waits in the kit to be kept. Without `--confirm`, only the price: ask first |
 | `kinetune plans drop-angle PLAN_ID PLACE` | The next draft without that angle (its shots back on the place's own picture), free |
 | `kinetune quote music-video --song-id … --plan-id … [--quality 768p]` | Exact credits for the planned video, in one of the qualities `kinetune options` lists for the model |
 | `kinetune quote music-video --song-id … --model … [--category …]` | Credits for the same brief with another model, to compare models before planning (free) |
 | `kinetune create music-video …same flags… --quote-id …` | Makes the music video the quote priced |
 | `kinetune quote music-video --song-id … --plan-id … --test` | Prices testing the plan first: its first chorus at 480p, for a fraction of the price |
+
+## Motion videos
+
+Each paid step takes the price shown as `--credits`, after the user's go.
+
+| Command | What it does |
+| --- | --- |
+| `kinetune motion list --song-id …` | The song's ideas and drafts, what ideas cost, and who its story names |
+| `kinetune motion ideas --song-id … --credits N` | Writes an idea (up to three), each with a picture |
+| `kinetune motion get PLAN_ID` | Its ideas, Storyboard or draft, and where a step being written is |
+| `kinetune motion cast PLAN_ID --idea N` | The people an idea casts that have no character yet (free); draw them with `kinetune casting draw` |
+| `kinetune motion board PLAN_ID --idea N --credits N [--note "…"]` | The Storyboard, nothing drawn yet |
+| `kinetune motion shot-picture PLAN_ID SHOT --picture …` | Another of its pictures for a shot, free |
+| `kinetune motion draw PLAN_ID --credits N` | Draws its pictures: the draft that plays |
+| `kinetune motion score PLAN_ID --idea N --credits N` | The Storyboard and the drawing in one go |
+| `kinetune motion preview PLAN_ID` | What a player needs to play the draft, free |
+| `kinetune motion revise-shot PLAN_ID SHOT --note "…" --credits N [--new-picture]` | One shot changed from a note, on a new draft |
+| `kinetune motion edit PLAN_ID [--shots JSON] [--look JSON] [--lyrics JSON]` | The draft edited by hand, free |
+| `kinetune motion versions PLAN_ID` / `delete-version PLAN_ID VERSION_ID` | A Storyboard's versions; delete one (ask first) |
+| `kinetune motion delete-idea PLAN_ID INDEX` | Removes an idea and every draft built from it, for good. Ask first |
+| `kinetune quote motion-video --song-id … --plan-id … [--aspect-ratios 9:16 16:9]` | Exact credits for the finished video (`--brief JSON` instead of a plan makes it in one go) |
+| `kinetune create motion-video …same flags… --quote-id …` | Makes the video the quote priced |
 
 ## Kit
 
