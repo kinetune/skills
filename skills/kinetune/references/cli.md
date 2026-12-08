@@ -29,6 +29,8 @@ Conventions:
 | `kinetune organizations list` | Your workspaces, with type and role; `current` is the one you act for |
 | `kinetune organizations create --name "…" --type artist\|label` | A new workspace you own: an artist's (one artist) or a label's (a roster). It starts with no plan |
 | `kinetune organizations update [--name "…"] [--type artist\|label]` | Renames this workspace or switches its type (an artist workspace holds one artist) |
+| `kinetune referrals get` | Your invite link, what you and a friend get when the friend starts a plan, and the friends who joined |
+| `kinetune referrals claim --code CODE` | Joins through a friend's invite code (or their whole link), within 30 days of signing up and before any plan |
 | `kinetune options` | Video types, lyric styles, visuals, Stock collections (`clip_moods`), transitions, grades, title cards, formats, headlines, the plans and credit prices, and each music video model's guide (best for, strengths, weaknesses, scores) |
 
 ## Artists

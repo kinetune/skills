@@ -287,6 +287,10 @@ Only when the user asks, in their own words: `share_video` (`kinetune videos sha
 
 `unshare_video` (`kinetune videos unshare VIDEO_ID`) makes it private again, a music video's Look too. `get_video` shows `sharing` (null while private).
 
+## Invite friends
+
+When the user asks how to get more credits or how to invite someone: `get_referrals` / `kinetune referrals get` gives their invite link and what they and a friend each get when the friend starts a plan. Give those numbers, never your own. A user a friend invited who signed up without the link can join through the friend's code with `claim_referral_code` / `kinetune referrals claim --code CODE`, within 30 days of signing up and before any plan.
+
 ## When they wish Kinetune did something
 
 If the user asks for something Kinetune can't do yet ("I wish it could…"), look for it first: `list_ideas` with `q` (`kinetune ideas list --q "…"`), and if it is already there, offer to vote for it (`vote_for_idea`, `kinetune ideas vote IDEA_ID`; `follow_idea` for an email when it ships; `get_idea` shows one with its comments; `remove_idea_vote` and `unfollow_idea` undo them). Otherwise offer to suggest it as an idea: `suggest_idea` (`kinetune ideas suggest --title "…" [--body "…"] [--area lyric-video|canvas|music-video|everything]`). It goes on the Community board in the app under their name, where others vote on it, and they hear by email when it ships. Write the title in their words, in one line, with how they would use it in the body. Leave out private links and contact details, and ask before posting. At most 5 a day.
