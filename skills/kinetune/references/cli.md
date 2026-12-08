@@ -230,6 +230,7 @@ Each paid step takes the price shown as `--credits`, after the user's go.
 | `kinetune videos download VIDEO_ID [--out DIR] [--format 9:16] [--web]` | Downloads the files, one per format. `--web` gets the 720p copies |
 | `kinetune videos cancel VIDEO_ID` | Stops a queued or processing video and releases its credits |
 | `kinetune videos retry VIDEO_ID` | Makes a finished, failed or cancelled video again. This is a new charge. A lyric video keeps its lyric style, picture and visual and draws its clips again; a Canvas or a music video is directed afresh |
+| `kinetune videos unmark VIDEO_ID` | Makes a Free plan video (`marked`) again without the Kinetune mark, free, once per video; needs a plan (CLI 6.2.0 or later) |
 | `kinetune videos delete VIDEO_ID` | Deletes a finished video and its files |
 | `kinetune drafts list` | Videos started in the studio and not made yet, one per song and kind (kept 30 days) |
 | `kinetune drafts get SONG_ID [--type lyric-video\|canvas]` | The person's draft for a song, as the editor keeps it: lyric style, sources, recipe, every cut's clip and transition, and the exact `request` to quote (free) (CLI 4.2.0 or later) |
