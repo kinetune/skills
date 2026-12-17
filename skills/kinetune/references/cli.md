@@ -155,7 +155,7 @@ Conventions:
 | Command | What it does |
 |---|---|
 | `kinetune plans list --song-id …` | What writing a storyboard costs now (`price.credits`), the song's storyboards not made into a video yet (last 30 days) and the ones being written |
-| `kinetune plan music-video --song-id … --credits N [--model one-take\|seedance-2-0\|seedance-2-0-fast\|seedance-2-0-mini\|seedance-2-5\|magi-2] [--idea '{"ideas_id":"…","index":1}'] [--category …] [--aspect-ratio 9:16] [--trim '{"start_seconds":32,"end_seconds":96}'] [--direction "…"] [--takes cuts\|continuous]` | The director's storyboard for the price shown (a minute or more): its shots and how each comes in (a cut or a transition). Ask first |
+| `kinetune plan music-video --song-id … --credits N [--model one-take\|seedance-2-0\|seedance-2-0-fast\|seedance-2-0-mini\|seedance-2-5\|magi-2\|muse-video-2] [--idea '{"ideas_id":"…","index":1}'] [--category …] [--aspect-ratio 9:16] [--trim '{"start_seconds":32,"end_seconds":96}'] [--direction "…"] [--takes cuts\|continuous]` | The director's storyboard for the price shown (a minute or more): its shots and how each comes in (a cut or a transition). Ask first |
 | `kinetune plans ideas --song-id …` | Every idea written for the song's music video, and what 1, 2 and 3 new ones cost (`price.counts`), free |
 | `kinetune plans write-ideas --song-id … [same brief as plan] --count N --credits N` | Writes one to three ideas to pick from, for the price shown. Ask first |
 | `kinetune plans get-ideas IDEAS_ID` | Ideas asked for with `--no-wait`: until `ready` or `failed` |
