@@ -63,7 +63,7 @@ Conventions:
 | Command | What it does |
 |---|---|
 | `kinetune characters list [--artist-id …] [--for-artist-id …]` | The people videos can show: artists' characters and cast |
-| `kinetune characters start --mode generate --photos a.jpg b.jpg --rights-confirmed` | Photos of a person (1 to 6) read for a sheet; then `characters draw` (priced). `--mode describe --description "…"` draws a made-up person from words; `--mode add --photos sheet.png` adds a finished sheet, free. The camera mode is Take from camera in the app |
+| `kinetune characters start --mode generate --photos a.jpg b.jpg --rights-confirmed --credits N` | Photos of a person (1 to 6) read for a sheet, for `options` → `credits.character_read.read` (every mode pays its reading); then `characters draw` (priced). `--mode describe --description "…"` draws a made-up person from words; `--mode add --photos sheet.png` adds a finished sheet. The camera mode is Take from camera in the app |
 | `kinetune characters get REQUEST_ID` | What was read, the outfit line, the price, and the sheet once drawn |
 | `kinetune characters draw REQUEST_ID --credits N [--outfit "…"] [--note "…"]` | Draws the sheet for the price shown (again with a note to redraw). Ask the user first |
 | `kinetune characters keep REQUEST_ID (--artist-id … \| --name "…") [--ai-made] [--shared]` | Keeps it as the artist or as named cast. Ask whether the person is AI-made; never guess |
@@ -95,7 +95,7 @@ Conventions:
 | `kinetune songs archive SONG_ID` | Removes a song. Its videos stay |
 | `kinetune songs set-cover SONG_ID --cover-art ./cover.jpg` | Adds a cover or replaces the one in use; the one before stays on the song |
 | `kinetune songs edit-brief SONG_ID [--theme "…"] [--story "…"] [--setting "…"] [--tone "…"] [--mood-arc '[{"section":"Verse 1","feeling":"…"}]']` | Corrects what the song is about (`songs get` → `brief`), in the user's words; kept until `rewrite-brief` |
-| `kinetune songs rewrite-brief SONG_ID` | Drops the user's correction and reads the song again (free). Ask first |
+| `kinetune songs rewrite-brief SONG_ID --credits N` | Drops the user's correction and reads the song again, for the brief's `rewrite_credits`. Ask first |
 | `kinetune uploads create --filename … --content-type … --size-bytes N` | A signed URL to PUT a local file to, and the `file_url` to pass in any `*_url` field (for agents that can only pass URLs; the CLI sends files itself) |
 
 ## Cover art
@@ -164,10 +164,13 @@ Conventions:
 | `kinetune plans writing WRITE_ID` | A storyboard being written (asked with `"wait": false`), its shots as they are written |
 | `kinetune plans get PLAN_ID` | A plan made earlier |
 | `kinetune plans delete PLAN_ID` | Drops a storyboard (its opening frames are kept) |
+| `kinetune plans change-shots-price PLAN_ID --shots 14,16` | What changing only these shots of a storyboard costs (CLI 7.0.0 or later) |
+| `kinetune plans change-shots PLAN_ID --shots '[{"shot":14,"note":"…"}]' --credits N` | Rewrites only those shots, each from its own note; everything else stays exactly as it was. Ask first (CLI 7.0.0 or later) |
 | `kinetune plans check-model PLAN_ID --model …` | Whether the storyboard can be kept with another model, what it needs and what changes (free) |
 | `kinetune plans switch-model PLAN_ID --model …` | The next version made with that model: same shots, idea, people and frames (free) |
 | `kinetune plans swap-place PLAN_ID PLACE --stock-id …` | Another stock photo for one of a plan's places (free) |
-| `kinetune casting propose --song-id … [same brief as plan]` | The director proposes up to 3 more people, free; each shown with its price |
+| `kinetune casting quote --song-id … [same brief as plan]` | What proposing the cast costs, before anything is asked |
+| `kinetune casting propose --song-id … [same brief as plan] --credits N` | The director proposes up to 3 more people, for that price; each shown with what drawing them costs. Ask first |
 | `kinetune casting get CASTING_ID` | The casting, then the people as drawn (`people_for_brief` once ready) |
 | `kinetune casting draw CASTING_ID --people '[{"index":1},{"index":2,"character":"mia-torres"}]' --credits N` | Draws the people the user kept (or puts a kit character in a role, free). Ask first |
 | `kinetune casting delete CASTING_ID` | Drops a casting; people already kept stay |
@@ -224,7 +227,7 @@ Each paid step takes the price shown as `--credits`, after the user's go.
 |---|---|
 | `kinetune videos list [--song-id …] [--type lyric-video\|canvas\|music-video]` | Videos, newest first |
 | `kinetune videos get VIDEO_ID` | Status, progress, credits and, when completed, the download links; while it waits, `queue` says why. A music video lists `music_video.shots[]` (`index`, `start_seconds`, `end_seconds`, `summary`, `lyrics`), timed from the start of the delivered video |
-| `kinetune videos revise VIDEO_ID --shot N --note "…"` | Rewrites one shot of a delivered music video, free. Pick N from `videos get`: the shot whose `start_seconds`–`end_seconds` holds the time the user named (an outro card comes after the last shot). Confirm its summary and seconds with them first, and use their words as the note. Then quote with `--plan-id` (only the shots made again are charged) and create after their go. A shot may hold several camera cuts (Seedance), and the whole shot is made again |
+| `kinetune videos revise VIDEO_ID --shot N --note "…" --credits N` | Rewrites one shot of a delivered music video, for `rewrite_credits` (`videos revision-prices`). Ask first. Pick N from `videos get`: the shot whose `start_seconds`–`end_seconds` holds the time the user named (an outro card comes after the last shot). Confirm its summary and seconds with them first, and use their words as the note. Then quote with `--plan-id` (only the shots made again are charged) and create after their go. A shot may hold several camera cuts (Seedance), and the whole shot is made again |
 | `kinetune videos revise VIDEO_ID --shots '[{"shot":2,"note":"…"},{"shot":5,"note":"…"}]'` | Several shots at once, each from its own note: one new version |
 | `kinetune videos get-edit VIDEO_ID` | A delivered music video as its editor opens it, while `editable_until` is ahead: `edit` (cuts, look, trim, card, fade), takes, moments and what making the next version costs (CLI 6.5.0 or later) |
 | `kinetune plan music-video … --extends VIDEO_ID --side after\|before` | The next or previous part of a delivered music video: also on `plans write-ideas`, `quote music-video` and `create music-video`. `--trim` must touch it; its look, people, model, format and quality are kept (CLI 6.8.0 or later) |
@@ -234,7 +237,6 @@ Each paid step takes the price shown as `--credits`, after the user's go.
 | `kinetune videos save-look VIDEO_ID` | Saves a delivered music video's direction as a reusable music video Look (free; never the people in it); see `concepts` |
 | `kinetune videos wait VIDEO_ID [--timeout 1800]` | Waits until completed, failed or cancelled, showing its progress or why it waits (its place in line, or busy machines) |
 | `kinetune videos download VIDEO_ID [--out DIR] [--format 9:16] [--web]` | Downloads the files, one per format. `--web` gets the 720p copies |
-| `kinetune videos cancel VIDEO_ID` | Stops a queued or processing video and releases its credits |
 | `kinetune videos retry VIDEO_ID` | Makes a finished, failed or cancelled video again. This is a new charge. A lyric video keeps its lyric style, picture and visual and draws its clips again; a Canvas or a music video is directed afresh |
 | `kinetune videos unmark VIDEO_ID` | Makes a Free plan video (`marked`) again without the Kinetune mark, free, once per video; needs a plan (CLI 6.2.0 or later) |
 | `kinetune videos delete VIDEO_ID` | Deletes a finished video and its files |
