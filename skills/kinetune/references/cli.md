@@ -178,6 +178,10 @@ Conventions:
 | `kinetune plans draw-frame PLAN_ID --shot N --credits N` | Draws the picture a shot opens on, for the price shown. Ask the user first, then show it |
 | `kinetune plans draw-frame PLAN_ID --all --shots 1 4 7 --credits N` | Draw all: every frame not drawn yet (`batch_shots` from `plans frames`), in the background, for one frame's price × their number (CLI 4.2.0 or later) |
 | `kinetune plans storyboard PLAN_ID` | A storyboard: every shot with its picture so far, the outfits, and what drawing the rest costs (free) (CLI 4.2.0 or later) |
+| `kinetune references check --url LINK` | Whether a video to follow can be studied, and its credits (`--file-url` and `--title` for their own file) (CLI 7.1.0 or later) |
+| `kinetune references study --url LINK --credits N` | Studies it (`--rights-confirmed` with their own file, only once they say it is theirs). Ask first (CLI 7.1.0 or later) |
+| `kinetune references list` / `get REFERENCE_ID` / `delete REFERENCE_ID` | The videos already studied, paid once and used on any song; one study; deletes the study of their own file (ask first) (CLI 7.1.0 or later) |
+| `--reference '{"id":"mvref_…"}'`, `--fast-cuts` | On `plans write-ideas`, `plan music-video`, `quote music-video` and `create music-video`: the video to follow; one move filmed in several places and swapped on the beat (CLI 7.1.0 or later) |
 | `kinetune plans versions PLAN_ID` | Every version of a storyboard, oldest first, with the note each was written from |
 | `kinetune plans delete-version PLAN_ID VERSION_ID` | Deletes one version a video wasn't made from; its pictures stay |
 | `kinetune plans pictures PLAN_ID` | A storyboard's pictures (places and their angles, outfits on its people, designed props), by key, each with its price and picture once drawn |
