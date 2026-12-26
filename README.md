@@ -27,7 +27,7 @@ A skill, an MCP server and plugins that teach agents to make everything a releas
 </p>
 
 > [!TIP]
-> **New:** **Motion videos**, a music video animated in code from the song: an idea, its Storyboard, a draft to watch, then the video, each step priced first. And **MAGI-2** for AI music videos where nobody sings on camera.
+> **New:** **Follow a video you love**: give a YouTube link and the director studies how it was made, then plans your music video like it, with your artist, your song and a new story. And **Fast cuts**: one move filmed in several places, swapped on the beat.
 
 ## What you can make
 
@@ -46,7 +46,8 @@ A skill, an MCP server and plugins that teach agents to make everything a releas
 > *"Make a vertical lyric video for Midnight Drive."*<br>
 > *"Give my new single a Spotify Canvas, something calm and rainy."*<br>
 > *"Write a song about a late drive home for Nova Lane and make two takes."*<br>
-> *"Plan a music video for the chorus: her on a rooftop at night."*
+> *"Plan a music video for the chorus: her on a rooftop at night."*<br>
+> *"Make a music video like this one, for my song: (a YouTube link)."*
 
 The agent finds the song, tells you exactly how many credits it costs, and makes it only after you say yes.
 
