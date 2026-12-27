@@ -202,11 +202,13 @@ The song's artist performs it, lip-synced, kept from their **character** (a shee
 
 **Choosing the model**: when the user hasn't named one, don't silently use the default. Recommend the kind's `recommended_model` (`get_options` → `music_video.categories[]`), say why in one line from its `guide.best_for`, and show the price difference: quote the same brief with the recommended model and with the other offered models (`quote_music_video` is free) and give each one's credits. Then let them choose any offered model. A plan keeps the model it was planned with: quoting it with `plan_id` alone uses that model and its default quality.
 
+**The visual style**: `style` is how the video is rendered, one of `get_options` → `music_video.styles` (each with its picture and the models that make it). Real light: `natural`, `golden-hour`, `neon-night`, `glossy-pop`, `indie`, `documentary`, `dreamy`, `lofi`. Film and tape: `film`, `vintage`, `super-8`, `vhs`, `noir`. Worlds: `cyberpunk`, `y2k`, `epic-fantasy` (castles, storms, embers). Drawn and handmade: `anime`, `painterly`, `clay`, `felt` (stitched wool), `miniature` (model sets), `collage` (cut paper), `3d-animation`. A Motion video takes the same ones. Suggest one that suits the song; left out, the director picks.
+
 It is planned before it is made. Writing the storyboard costs credits, and so does each rewrite from a note:
 
 1. **Character**: `list_characters` with the artist's `artist_id`. None yet: make one with `start_character` / `kinetune characters start --mode …`, in one of four ways:
    - `generate`: 1 to 6 photos of the person (a sharp face with the mouth visible, and one full length). They are read and given a plain base outfit line the user may edit; drawing the sheet is priced (`draw_character_sheet` / `kinetune characters draw REQUEST_ID --credits N [--outfit "…"] [--note "…"]`). Paid plan.
-   - `describe`: a made-up person in words (`description`: looks, age, build, hair, style; no photos), drawn the same way and kept as AI-made. Never a real or famous person (422). Paid plan.
+   - `describe`: a made-up person, an animal or a creature in words (`description`: looks, age, build, hair, style; no photos), drawn the same way and kept as AI-made. Never a real or famous person (422). Paid plan.
    - `add`: one finished character sheet, read and kept as it is.
    - `camera`: the six shots the app's **Take from camera** takes (or the three head shots when the body is skipped), laid out as a sheet. The user does this in Kinetune itself (Take from camera, guided turn by turn); point them there rather than asking for the shots yourself.
 
